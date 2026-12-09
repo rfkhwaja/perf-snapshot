@@ -43,4 +43,12 @@ jobs:
         run: docker build -t perfreport:ci .
 
       - name: Run PerfReport in the Linux container
-        run: docker run --rm perfreport:ci
+        run: |
+          {
+            echo '### PerfReport container on the GitHub-hosted Linux runner'
+            echo '~~~text'
+            docker image inspect perfreport:ci --format 'Built image: {{.Id}} ({{.Os}}/{{.Architecture}})'
+            echo '$ docker run --rm perfreport:ci'
+            docker run --rm perfreport:ci
+            echo '~~~'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
