@@ -1,0 +1,5 @@
+PerfReport | IS2083 Lab 3
+
+Run cargo run to report CPU count, available memory, uptime, disk usage, and the efficiency score. Only memory and disk usage affect the score. Run cargo test to check the deduction thresholds and rating boundaries.
+
+OpenAI Codex helped migrate the Windows C++ readings to Rust using sysinfo 0.33, implement scoring tests, and prepare the Docker and CI files. The original scoring rules are preserved.
